@@ -1,0 +1,63 @@
+import { useState, type FormEvent } from 'react'
+import { DecryptionError, unlockVault, type VaultParams } from '../lib/crypto'
+import { LockIcon } from './AuthScreen'
+
+interface Props {
+  email: string
+  params: VaultParams
+  onUnlocked: (dek: CryptoKey) => void
+  onSignOut: () => void
+}
+
+export function VaultUnlock({ email, params, onUnlocked, onSignOut }: Props) {
+  const [passphrase, setPassphrase] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    const started = performance.now()
+    try {
+      const dek = await unlockVault(passphrase, params)
+      console.info(`[kasa] kilit açma ${Math.round(performance.now() - started)} ms`)
+      onUnlocked(dek)
+    } catch (err) {
+      setError(err instanceof DecryptionError ? 'Kasa parolası yanlış.' : String(err))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="card narrow">
+      <div className="brand">
+        <LockIcon />
+        <h2>Kasa kilitli</h2>
+      </div>
+      <p className="muted">
+        <strong>{email}</strong> olarak giriş yaptın. Notlarını çözmek için kasa parolanı gir.
+      </p>
+      <form onSubmit={submit} className="stack">
+        <label>
+          Kasa parolası
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={passphrase}
+            onChange={(e) => setPassphrase(e.target.value)}
+            autoFocus
+            required
+          />
+        </label>
+        {error && <p className="error">{error}</p>}
+        <button className="primary" disabled={busy || !passphrase}>
+          {busy ? 'Anahtar türetiliyor…' : 'Kilidi aç'}
+        </button>
+        <button type="button" className="link" onClick={onSignOut}>
+          Farklı hesapla giriş yap
+        </button>
+      </form>
+    </div>
+  )
+}
