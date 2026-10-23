@@ -1,0 +1,66 @@
+{
+  "runAt": "2026-10-23T14:27:14.370Z",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "Alice kendi notunu ekleyebilir",
+      "pass": true
+    },
+    {
+      "name": "Bob, Alice'in notunu okuyamaz",
+      "pass": true,
+      "detail": "0 satır döndü"
+    },
+    {
+      "name": "Bob tüm tabloyu çekince yalnızca kendi satırlarını görür",
+      "pass": true,
+      "detail": "0 satır"
+    },
+    {
+      "name": "Bob, Alice'in notunu değiştiremez",
+      "pass": true,
+      "detail": "0 satır etkilendi"
+    },
+    {
+      "name": "Bob, Alice'in notunu silemez",
+      "pass": true,
+      "detail": "0 satır silindi"
+    },
+    {
+      "name": "Bob, Alice adına not ekleyemez",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "Bob, Alice'in notlarını kendine aktaramaz",
+      "pass": true,
+      "detail": "0 satır etkilendi"
+    },
+    {
+      "name": "Bob, Alice'in kasa kaydını okuyamaz",
+      "pass": true,
+      "detail": "0 satır"
+    },
+    {
+      "name": "Giriş yapmamış istemci notes tablosuna erişemez",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "Giriş yapmamış istemci vaults tablosuna erişemez",
+      "pass": true,
+      "detail": "42501"
+    },
+    {
+      "name": "Alice'in notu bozulmadan duruyor",
+      "pass": true,
+      "detail": "ciphertext, iv ve sahip aynı"
+    },
+    {
+      "name": "Veritabanı biçimsiz IV ile satırı reddeder (CHECK kısıtı)",
+      "pass": true,
+      "detail": "23514"
+    }
+  ]
+}
