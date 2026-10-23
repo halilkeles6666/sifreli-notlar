@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { AuthScreen, LockIcon } from './components/AuthScreen'
+import { AuthScreen } from './components/AuthScreen'
 import { VaultSetup } from './components/VaultSetup'
 import { VaultUnlock } from './components/VaultUnlock'
+import { Workspace } from './components/Workspace'
 import { useIdleTimer } from './hooks/useIdleTimer'
 import type { VaultParams } from './lib/crypto'
 import { errorMessage } from './lib/errors'
@@ -75,26 +76,11 @@ function App() {
     content = <VaultUnlock email={session.user.email ?? ''} params={vault} onUnlocked={setDek} onSignOut={signOut} />
   } else {
     content = (
-      <div className="card narrow">
-        <div className="brand">
-          <LockIcon open />
-          <h2>Kasa açık</h2>
-        </div>
-        <p className="muted">
-          Anahtar yalnızca bu sekmenin belleğinde. {AUTO_LOCK_MS / 60000} dakika işlem yapılmazsa kasa otomatik
-          kilitlenir. Not ekranı bir sonraki aşamada geliyor.
-        </p>
-        <div className="row">
-          <button onClick={lock}>Kilitle</button>
-          <button className="link" onClick={signOut}>
-            Çıkış yap
-          </button>
-        </div>
-      </div>
+      <Workspace dek={dek} userId={session.user.id} email={session.user.email ?? ''} onLock={lock} onSignOut={signOut} />
     )
   }
 
-  return <main className="app">{content}</main>
+  return dek && session ? content : <main className="app">{content}</main>
 }
 
 export default App

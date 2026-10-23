@@ -281,3 +281,261 @@ button.link {
 .field label {
   display: block;
 }
+
+/* ---------- Çalışma alanı ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'top top'
+    'side main';
+  height: 100vh;
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.topbar .brand {
+  margin: 0;
+}
+
+.topbar .brand-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.topbar-email {
+  margin-left: auto;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+input[type='search'] {
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-color: transparent;
+  background: none;
+}
+
+.note-item:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.note-item[aria-current='true'] {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.note-item-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item-snippet {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item-date {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.main-pane {
+  grid-area: main;
+  padding: 20px;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.editor input,
+.editor textarea {
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.editor input:hover,
+.editor textarea:hover {
+  border-color: var(--border);
+}
+
+.editor input:focus-visible,
+.editor textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.editor .editor-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.editor .editor-tags {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.editor-body {
+  flex: 1;
+  min-height: 300px;
+  resize: none;
+  line-height: 1.6;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.status {
+  font-size: 0.85rem;
+}
+
+.status-saved {
+  color: var(--ok);
+}
+
+.status-error {
+  color: var(--danger);
+}
+
+.status-dirty,
+.status-saving {
+  color: var(--muted);
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+button.danger-text,
+.error-text {
+  color: var(--danger);
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+}
+
+.empty-state .brand-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.5;
+}
+
+@media (max-width: 720px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'top' 'side' 'main';
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 45vh;
+  }
+
+  .topbar-email {
+    display: none;
+  }
+
+  .topbar .row {
+    margin-left: auto;
+  }
+}
