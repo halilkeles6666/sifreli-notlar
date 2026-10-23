@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 
 type Mode = 'login' | 'register'
@@ -26,7 +27,7 @@ export function AuthScreen() {
         if (!data.session) setInfo('Kayıt alındı. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.')
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      setError(errorMessage(err))
     } finally {
       setBusy(false)
     }

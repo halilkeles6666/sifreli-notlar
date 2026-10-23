@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { DecryptionError, unlockVault, type VaultParams } from '../lib/crypto'
+import { errorMessage } from '../lib/errors'
 import { LockIcon } from './AuthScreen'
 
 interface Props {
@@ -24,7 +25,7 @@ export function VaultUnlock({ email, params, onUnlocked, onSignOut }: Props) {
       console.info(`[kasa] kilit açma ${Math.round(performance.now() - started)} ms`)
       onUnlocked(dek)
     } catch (err) {
-      setError(err instanceof DecryptionError ? 'Kasa parolası yanlış.' : String(err))
+      setError(err instanceof DecryptionError ? 'Kasa parolası yanlış.' : errorMessage(err))
       setBusy(false)
     }
   }

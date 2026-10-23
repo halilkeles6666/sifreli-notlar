@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { createVault } from '../lib/crypto'
+import { errorMessage } from '../lib/errors'
 import { MIN_PASSPHRASE_LENGTH } from '../lib/passphrase'
 import { insertVault } from '../lib/vault'
 import { StrengthMeter } from './StrengthMeter'
@@ -30,7 +31,7 @@ export function VaultSetup({ onCreated, onSignOut }: Props) {
       await insertVault(params)
       onCreated(dek)
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      setError(errorMessage(err))
       setBusy(false)
     }
   }

@@ -5,6 +5,7 @@ import { VaultSetup } from './components/VaultSetup'
 import { VaultUnlock } from './components/VaultUnlock'
 import { useIdleTimer } from './hooks/useIdleTimer'
 import type { VaultParams } from './lib/crypto'
+import { errorMessage } from './lib/errors'
 import { supabase } from './lib/supabase'
 import { fetchVault } from './lib/vault'
 
@@ -32,7 +33,7 @@ function App() {
     if (!userId) return
     fetchVault()
       .then(setVault)
-      .catch((err) => setVaultError(err instanceof Error ? err.message : String(err)))
+      .catch((err) => setVaultError(errorMessage(err)))
   }, [userId])
 
   const lock = useCallback(() => setDek(null), [])
