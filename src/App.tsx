@@ -62,7 +62,15 @@ function App() {
   } else if (vault === undefined) {
     content = <p className="muted center">Kasa yükleniyor…</p>
   } else if (vault === null) {
-    content = <VaultSetup onCreated={setDek} onSignOut={signOut} />
+    content = (
+      <VaultSetup
+        onCreated={(params, key) => {
+          setVault(params)
+          setDek(key)
+        }}
+        onSignOut={signOut}
+      />
+    )
   } else if (!dek) {
     content = <VaultUnlock email={session.user.email ?? ''} params={vault} onUnlocked={setDek} onSignOut={signOut} />
   } else {

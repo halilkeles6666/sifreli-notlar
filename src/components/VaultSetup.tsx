@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { createVault } from '../lib/crypto'
+import { createVault, type VaultParams } from '../lib/crypto'
 import { errorMessage } from '../lib/errors'
 import { MIN_PASSPHRASE_LENGTH } from '../lib/passphrase'
 import { insertVault } from '../lib/vault'
 import { StrengthMeter } from './StrengthMeter'
 
 interface Props {
-  onCreated: (dek: CryptoKey) => void
+  onCreated: (params: VaultParams, dek: CryptoKey) => void
   onSignOut: () => void
 }
 
@@ -29,7 +29,7 @@ export function VaultSetup({ onCreated, onSignOut }: Props) {
     try {
       const { params, dek } = await createVault(passphrase)
       await insertVault(params)
-      onCreated(dek)
+      onCreated(params, dek)
     } catch (err) {
       setError(errorMessage(err))
       setBusy(false)
