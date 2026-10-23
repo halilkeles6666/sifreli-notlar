@@ -3,6 +3,7 @@ import { createVault, type VaultParams } from '../lib/crypto'
 import { errorMessage } from '../lib/errors'
 import { MIN_PASSPHRASE_LENGTH } from '../lib/passphrase'
 import { insertVault } from '../lib/vault'
+import { SecretInput } from './SecretInput'
 import { StrengthMeter } from './StrengthMeter'
 
 interface Props {
@@ -44,22 +45,10 @@ export function VaultSetup({ onCreated, onSignOut }: Props) {
         hiçbir zaman sunucuya gönderilmez.
       </p>
       <form onSubmit={submit} className="stack">
-        <label>
-          Kasa parolası
-          <input
-            type="password"
-            autoComplete="new-password"
-            value={passphrase}
-            onChange={(e) => setPassphrase(e.target.value)}
-            autoFocus
-          />
-        </label>
+        <SecretInput label="Kasa parolası" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} autoFocus />
         <StrengthMeter value={passphrase} />
         {passphrase && tooShort && <p className="hint">En az {MIN_PASSPHRASE_LENGTH} karakter olmalı.</p>}
-        <label>
-          Kasa parolası (tekrar)
-          <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-        </label>
+        <SecretInput label="Kasa parolası (tekrar)" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         {mismatch && <p className="error">Parolalar eşleşmiyor.</p>}
         <label className="check">
           <input type="checkbox" checked={acknowledged} onChange={(e) => setAcknowledged(e.target.checked)} />

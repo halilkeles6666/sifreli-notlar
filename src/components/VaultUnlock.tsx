@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { DecryptionError, unlockVault, type VaultParams } from '../lib/crypto'
 import { errorMessage } from '../lib/errors'
 import { LockIcon } from './AuthScreen'
+import { SecretInput } from './SecretInput'
 
 interface Props {
   email: string
@@ -40,17 +41,14 @@ export function VaultUnlock({ email, params, onUnlocked, onSignOut }: Props) {
         <strong>{email}</strong> olarak giriş yaptın. Notlarını çözmek için kasa parolanı gir.
       </p>
       <form onSubmit={submit} className="stack">
-        <label>
-          Kasa parolası
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={passphrase}
-            onChange={(e) => setPassphrase(e.target.value)}
-            autoFocus
-            required
-          />
-        </label>
+        <SecretInput
+          label="Kasa parolası"
+          value={passphrase}
+          onChange={(e) => setPassphrase(e.target.value)}
+          autoFocus
+          required
+        />
+        <p className="hint">Bu, giriş yaparken kullandığın hesap şifresi değil; kasayı oluştururken belirlediğin parola.</p>
         {error && <p className="error">{error}</p>}
         <button className="primary" disabled={busy || !passphrase}>
           {busy ? 'Anahtar türetiliyor…' : 'Kilidi aç'}

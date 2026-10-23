@@ -148,6 +148,7 @@ label.check input {
 input[type='email'],
 input[type='password'],
 input[type='text'] {
+  width: 100%;
   font: inherit;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -245,4 +246,38 @@ button.link {
 
 .strength small {
   color: var(--muted);
+}
+
+.secret {
+  display: flex;
+  position: relative;
+}
+
+.secret input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 72px;
+}
+
+.secret-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  display: block;
 }
