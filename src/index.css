@@ -539,3 +539,98 @@ button.danger-text,
     margin-left: auto;
   }
 }
+
+/* ---------- Sunucu görünümü ---------- */
+
+.single,
+.split {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  min-height: 0;
+}
+
+.split-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.server-view {
+  width: 42%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px dashed var(--danger);
+  border-radius: var(--radius);
+  overflow-y: auto;
+}
+
+.server-view h3 {
+  margin: 0 0 4px;
+  color: var(--danger);
+}
+
+.raw {
+  margin: 0;
+  padding: 12px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  background: var(--bg);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.demo-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+}
+
+.vault-raw summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .server-view {
+    width: auto;
+    max-width: none;
+  }
+}
+
+.topbar button[aria-pressed='true'] {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}

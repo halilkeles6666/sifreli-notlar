@@ -39,3 +39,10 @@ export async function updateVault(userId: string, params: VaultParams): Promise<
   const { error } = await supabase.from('vaults').update(toRow(params)).eq('user_id', userId)
   if (error) throw error
 }
+
+/** Kasa satırını sunucudaki ham haliyle getirir — "sunucu görünümü" için. */
+export async function fetchRawVault(): Promise<VaultRow | null> {
+  const { data, error } = await supabase.from('vaults').select('*').maybeSingle<VaultRow>()
+  if (error) throw error
+  return data
+}

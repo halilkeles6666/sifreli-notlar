@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { errorMessage } from '../lib/errors'
 import { matchesQuery, normalizeTags, type Note } from '../lib/noteCodec'
-import { deleteNote, listNotes, saveNote } from '../lib/notesApi'
+import { deleteNote, listNotes, restoreNote, saveNote, tamperNote, type TamperBackup } from '../lib/notesApi'
 import { LockIcon } from './AuthScreen'
 import { NoteEditor, type Draft, type SaveStatus } from './NoteEditor'
+import { ServerView } from './ServerView'
 
 const AUTOSAVE_MS = 1000
 
@@ -32,15 +33,24 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
   const [cipherBytes, setCipherBytes] = useState<number | null>(null)
   const [query, setQuery] = useState('')
   const [activeTag, setActiveTag] = useState<string | null>(null)
+  const [showServer, setShowServer] = useState(false)
+  const [tamperBackup, setTamperBackup] = useState<TamperBackup | null>(null)
+  const [demoBusy, setDemoBusy] = useState(false)
   // Her düzenleme sürümü artırır; kaydedilen sürüm geride kalırsa taslak "kirli"dir
   const rev = useRef(0)
   const savedRev = useRef(0)
 
+  const reload = useCallback(
+    () =>
+      listNotes(dek)
+        .then(setNotes)
+        .catch((err) => setLoadError(errorMessage(err))),
+    [dek],
+  )
+
   useEffect(() => {
-    listNotes(dek)
-      .then(setNotes)
-      .catch((err) => setLoadError(errorMessage(err)))
-  }, [dek])
+    void reload()
+  }, [reload])
 
   const persist = useCallback(
     async (d: Draft, r: number) => {
@@ -123,6 +133,37 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
     }
   }
 
+  async function tamper() {
+    if (!selectedId) return
+    setDemoBusy(true)
+    try {
+      if (draft && isDirty() && !isEmpty(draft)) await persist(draft, rev.current)
+      setTamperBackup(await tamperNote(selectedId, 5))
+      await reload()
+    } catch (err) {
+      setSaveError(errorMessage(err))
+    } finally {
+      setDemoBusy(false)
+    }
+  }
+
+  async function restore() {
+    if (!tamperBackup) return
+    setDemoBusy(true)
+    try {
+      await restoreNote(tamperBackup)
+      setTamperBackup(null)
+      const fresh = await listNotes(dek)
+      setNotes(fresh)
+      const note = fresh.find((n) => n.id === tamperBackup.id)
+      if (note) open(note)
+    } catch (err) {
+      setSaveError(errorMessage(err))
+    } finally {
+      setDemoBusy(false)
+    }
+  }
+
   async function lockNow() {
     if (draft && isDirty() && !isEmpty(draft)) await persist(draft, rev.current)
     onLock()
@@ -153,6 +194,9 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
         </div>
         <span className="muted topbar-email">{email}</span>
         <span className="row">
+          <button aria-pressed={showServer} onClick={() => setShowServer((v) => !v)}>
+            Sunucu görünümü
+          </button>
           <button onClick={lockNow}>Kilitle</button>
           <button className="link" onClick={onSignOut}>
             Çıkış
@@ -220,24 +264,42 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
               AES-GCM bütünlük etiketi doğrulanamadı. Şifreli veri veritabanında değiştirilmiş ya da başka bir satırdan
               kopyalanmış olabilir. Bozuk veri gösterilmek yerine reddedildi.
             </p>
-            <button className="danger" onClick={remove}>
-              Notu sil
-            </button>
+            <div className="row">
+              {tamperBackup?.id === selected.id && (
+                <button className="primary" onClick={restore} disabled={demoBusy}>
+                  Orijinali geri yükle
+                </button>
+              )}
+              <button className="danger" onClick={remove}>
+                Notu sil
+              </button>
+            </div>
           </div>
         ) : draft ? (
-          <>
-            <NoteEditor
-              key={draft.id}
-              draft={draft}
-              status={status}
-              cipherBytes={cipherBytes}
-              updatedAt={selected && !selected.corrupted ? selected.updatedAt : null}
-              onChange={edit}
-              onSaveNow={() => !isEmpty(draft) && void persist(draft, rev.current)}
-              onDelete={remove}
-            />
-            {saveError && <p className="error">{saveError}</p>}
-          </>
+          <div className={showServer ? 'split' : 'single'}>
+            <div className="split-editor">
+              <NoteEditor
+                key={draft.id}
+                draft={draft}
+                status={status}
+                cipherBytes={cipherBytes}
+                updatedAt={selected && !selected.corrupted ? selected.updatedAt : null}
+                onChange={edit}
+                onSaveNow={() => !isEmpty(draft) && void persist(draft, rev.current)}
+                onDelete={remove}
+              />
+              {saveError && <p className="error">{saveError}</p>}
+            </div>
+            {showServer && (
+              <ServerView
+                noteId={draft.id}
+                refreshKey={selected && !selected.corrupted ? selected.updatedAt : 'yeni'}
+                plaintext={{ title: draft.title.trim(), body: draft.body, tags: normalizeTags(draft.tagsText) }}
+                onTamper={tamper}
+                busy={demoBusy}
+              />
+            )}
+          </div>
         ) : (
           <div className="empty-state">
             <LockIcon open />
