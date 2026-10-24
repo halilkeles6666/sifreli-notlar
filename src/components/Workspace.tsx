@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { VaultParams } from '../lib/crypto'
 import { errorMessage } from '../lib/errors'
+import { toPlainText } from '../lib/markdown'
 import { matchesQuery, normalizeTags, type Note } from '../lib/noteCodec'
 import { deleteNote, listNotes, restoreNote, saveNote, tamperNote, type TamperBackup } from '../lib/notesApi'
 import { LockIcon } from './AuthScreen'
@@ -253,7 +254,7 @@ export function Workspace({ dek, userId, email, vault, onVaultChange, onLock, on
                 ) : (
                   <>
                     <span className="note-item-title">{n.title || 'Başlıksız not'}</span>
-                    <span className="note-item-snippet">{n.body.slice(0, 80) || '—'}</span>
+                    <span className="note-item-snippet">{toPlainText(n.body).slice(0, 80) || '—'}</span>
                   </>
                 )}
                 <span className="note-item-date">{dateFormat.format(new Date(n.updatedAt))}</span>

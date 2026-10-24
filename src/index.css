@@ -689,3 +689,108 @@ button.danger-text,
   border-radius: 8px;
   background: var(--bg);
 }
+
+/* ---------- Markdown ---------- */
+
+.mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mode-tabs button {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+.mode-tabs button[aria-selected='true'] {
+  color: var(--fg);
+  border-color: var(--border);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.mode-tabs .hint {
+  margin-left: auto;
+}
+
+.editor-preview {
+  flex: 1;
+  min-height: 300px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.markdown {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin: 1.2em 0 0.4em;
+}
+
+.markdown code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.markdown pre {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.markdown pre code {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.markdown blockquote {
+  margin: 0.8em 0;
+  padding: 2px 14px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.markdown p {
+  white-space: pre-line;
+}
+
+.markdown a {
+  color: var(--accent);
+}
+
+.markdown li.todo {
+  list-style: none;
+  margin-left: -1.3em;
+}
+
+.markdown li.todo input {
+  margin-right: 8px;
+}
+
+.markdown hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.2em 0;
+}

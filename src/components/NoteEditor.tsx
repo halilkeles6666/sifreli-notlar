@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { formatBytes } from '../lib/format'
+import { MarkdownView } from './MarkdownView'
 
 export interface Draft {
   id: string
@@ -30,11 +31,15 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
 
 export function NoteEditor({ draft, status, cipherBytes, updatedAt, onChange, onSaveNow, onDelete }: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [preview, setPreview] = useState(false)
 
   function onKeyDown(e: KeyboardEvent) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
       e.preventDefault()
       onSaveNow()
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+      e.preventDefault()
+      setPreview((p) => !p)
     }
   }
 
@@ -54,13 +59,28 @@ export function NoteEditor({ draft, status, cipherBytes, updatedAt, onChange, on
         onChange={(e) => onChange({ tagsText: e.target.value })}
         aria-label="Etiketler"
       />
-      <textarea
-        className="editor-body"
-        placeholder="Notunu yaz… Yazdıkların tarayıcıda şifrelenip öyle kaydedilir."
-        value={draft.body}
-        onChange={(e) => onChange({ body: e.target.value })}
-        aria-label="Not içeriği"
-      />
+      <div className="mode-tabs" role="tablist" aria-label="Görünüm">
+        <button role="tab" aria-selected={!preview} onClick={() => setPreview(false)}>
+          Düzenle
+        </button>
+        <button role="tab" aria-selected={preview} onClick={() => setPreview(true)} title="Ctrl+E">
+          Önizleme
+        </button>
+        <span className="hint">Markdown destekli</span>
+      </div>
+      {preview ? (
+        <div className="editor-preview" tabIndex={0}>
+          <MarkdownView source={draft.body} />
+        </div>
+      ) : (
+        <textarea
+          className="editor-body"
+          placeholder="Notunu yaz… Yazdıkların tarayıcıda şifrelenip öyle kaydedilir."
+          value={draft.body}
+          onChange={(e) => onChange({ body: e.target.value })}
+          aria-label="Not içeriği"
+        />
+      )}
       <footer className="editor-footer">
         <span className={`status status-${status}`} role="status">
           {STATUS_TEXT[status]}
