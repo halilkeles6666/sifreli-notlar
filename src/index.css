@@ -535,8 +535,24 @@ button.danger-text,
     display: none;
   }
 
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .topbar .row {
-    margin-left: auto;
+    width: 100%;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .topbar .row button {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .main-pane {
+    padding: 16px;
   }
 }
 
