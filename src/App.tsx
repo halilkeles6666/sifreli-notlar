@@ -76,7 +76,15 @@ function App() {
     content = <VaultUnlock email={session.user.email ?? ''} params={vault} onUnlocked={setDek} onSignOut={signOut} />
   } else {
     content = (
-      <Workspace dek={dek} userId={session.user.id} email={session.user.email ?? ''} onLock={lock} onSignOut={signOut} />
+      <Workspace
+        dek={dek}
+        userId={session.user.id}
+        email={session.user.email ?? ''}
+        vault={vault}
+        onVaultChange={setVault}
+        onLock={lock}
+        onSignOut={signOut}
+      />
     )
   }
 

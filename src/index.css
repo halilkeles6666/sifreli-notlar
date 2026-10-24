@@ -634,3 +634,58 @@ button.danger-text,
   color: var(--danger);
   background: color-mix(in srgb, var(--danger) 8%, var(--surface));
 }
+
+/* ---------- Ayarlar penceresi ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 16px;
+  overflow-y: auto;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.dialog hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+.file-input input {
+  font: inherit;
+  font-weight: 400;
+}
+
+.restore-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg);
+}

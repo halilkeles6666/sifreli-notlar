@@ -70,3 +70,17 @@ export async function restoreNote(backup: TamperBackup): Promise<void> {
     .eq('id', backup.id)
   if (error) throw error
 }
+
+/** Tüm satırları şifreli haliyle getirir (yedekleme için). */
+export async function listRawNotes(): Promise<EncryptedNote[]> {
+  const { data, error } = await supabase.from('notes').select('*').order('created_at').returns<EncryptedNote[]>()
+  if (error) throw error
+  return data
+}
+
+/** Önceden şifrelenmiş satırları toplu yazar (yedekten geri yükleme). */
+export async function upsertEncryptedNotes(rows: { id: string; user_id: string; ciphertext: string; iv: string }[]) {
+  if (rows.length === 0) return
+  const { error } = await supabase.from('notes').upsert(rows)
+  if (error) throw error
+}

@@ -1,6 +1,7 @@
 import { estimateStrength } from '../lib/passphrase'
 
 export function StrengthMeter({ value }: { value: string }) {
+  if (!value) return null
   const { bits, score, label } = estimateStrength(value)
   return (
     <div className="strength" data-score={score}>

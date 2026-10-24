@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { VaultParams } from '../lib/crypto'
 import { errorMessage } from '../lib/errors'
 import { matchesQuery, normalizeTags, type Note } from '../lib/noteCodec'
 import { deleteNote, listNotes, restoreNote, saveNote, tamperNote, type TamperBackup } from '../lib/notesApi'
 import { LockIcon } from './AuthScreen'
 import { NoteEditor, type Draft, type SaveStatus } from './NoteEditor'
 import { ServerView } from './ServerView'
+import { SettingsDialog } from './SettingsDialog'
 
 const AUTOSAVE_MS = 1000
 
@@ -12,6 +14,8 @@ interface Props {
   dek: CryptoKey
   userId: string
   email: string
+  vault: VaultParams
+  onVaultChange: (params: VaultParams) => void
   onLock: () => void
   onSignOut: () => void
 }
@@ -23,7 +27,7 @@ function toDraft(note: Note): Draft {
 
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })
 
-export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
+export function Workspace({ dek, userId, email, vault, onVaultChange, onLock, onSignOut }: Props) {
   const [notes, setNotes] = useState<Note[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -36,6 +40,8 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
   const [showServer, setShowServer] = useState(false)
   const [tamperBackup, setTamperBackup] = useState<TamperBackup | null>(null)
   const [demoBusy, setDemoBusy] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
+  const closeSettings = useCallback(() => setShowSettings(false), [])
   // Her düzenleme sürümü artırır; kaydedilen sürüm geride kalırsa taslak "kirli"dir
   const rev = useRef(0)
   const savedRev = useRef(0)
@@ -197,6 +203,7 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
           <button aria-pressed={showServer} onClick={() => setShowServer((v) => !v)}>
             Sunucu görünümü
           </button>
+          <button onClick={() => setShowSettings(true)}>Ayarlar</button>
           <button onClick={lockNow}>Kilitle</button>
           <button className="link" onClick={onSignOut}>
             Çıkış
@@ -307,6 +314,16 @@ export function Workspace({ dek, userId, email, onLock, onSignOut }: Props) {
           </div>
         )}
       </main>
+      {showSettings && (
+        <SettingsDialog
+          dek={dek}
+          userId={userId}
+          vault={vault}
+          onVaultChange={onVaultChange}
+          onRestored={() => void reload()}
+          onClose={closeSettings}
+        />
+      )}
     </div>
   )
 }
