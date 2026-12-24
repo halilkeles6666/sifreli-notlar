@@ -1,32 +1,32 @@
 {
-  "runAt": "2026-12-23T22:19:20.972Z",
-  "env": "Node.js v22.24.0, 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (4 çekirdek)",
+  "runAt": "2026-12-24T13:39:54.786Z",
+  "env": "Node.js v22.14.0, 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (16 çekirdek)",
   "iterations": 600000,
-  "createMs": 115.56582699999998,
-  "unlockMs": 111.71638100000007,
+  "createMs": 224.02050000000008,
+  "unlockMs": 215.48250000000007,
   "notes": [
     {
       "plainBytes": 1076,
       "cipherBytes": 1092,
       "storedBytes": 1472,
-      "encMs": 0.1872489999998379,
-      "decMs": 0.1431680000000597,
+      "encMs": 0.11770000000024083,
+      "decMs": 0.0706000000000131,
       "overheadPct": 36.80297397769516
     },
     {
       "plainBytes": 10292,
       "cipherBytes": 10308,
       "storedBytes": 13760,
-      "encMs": 0.45263500000010026,
-      "decMs": 0.21642599999995582,
+      "encMs": 0.3158000000003085,
+      "decMs": 0.10599999999976717,
       "overheadPct": 33.696074621064895
     },
     {
       "plainBytes": 102452,
       "cipherBytes": 102468,
       "storedBytes": 136640,
-      "encMs": 5.9560670000000755,
-      "decMs": 1.1690040000000863,
+      "encMs": 3.613499999999931,
+      "decMs": 0.6993000000002212,
       "overheadPct": 33.36977316206613
     }
   ]

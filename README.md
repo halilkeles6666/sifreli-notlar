@@ -13,7 +13,7 @@
 | Maliyet ve harcama özeti | [7. Maliyet](#7-maliyet) |
 | Bulut konsolu ekran görüntüleri | [Ek A](#ek-a--bulut-konsolu-ekran-görüntüleri) |
 | Yapay zekâ kullanım beyanı | [10. Yapay zekâ kullanım beyanı](#10-yapay-zekâ-kullanım-beyanı) |
-| Demo videosu | _[video linki buraya]_ |
+| Demo videosu | [YouTube (liste dışı)](https://youtu.be/gXajCsuZogg) |
 | Canlı link (isteğe bağlı) | _[canlı link buraya]_ |
 
 ---
@@ -271,22 +271,22 @@ Script yalnızca tarayıcıdaki bir saldırganın sahip olduğu publishable anah
 4. **Ağda:** Tarayıcı geliştirici araçlarında (Network) `notes` isteğinin gövdesinde yalnızca `ciphertext` ve `iv` bulunur.
 
 ### 6.5 Performans ve depolama ölçümleri (`npm run bench`)
-Ortam: Node.js v22.24.0, Intel Core i7-11800H. Tarayıcıda süreler aynı mertebededir.
+Ortam: Windows, Node.js v22.14.0, Intel Core i7-11800H. Tarayıcıda süreler aynı mertebededir.
 
 | İşlem | Süre (medyan) |
 |---|---:|
-| Kasa oluşturma (salt + PBKDF2 600.000 tur + DEK üretip sarmalama) | 115,6 ms |
-| Kasa açma (PBKDF2 + DEK çözme) | 111,7 ms |
+| Kasa oluşturma (salt + PBKDF2 600.000 tur + DEK üretip sarmalama) | 226,1 ms |
+| Kasa açma (PBKDF2 + DEK çözme) | 220,4 ms |
 
 | Not (JSON, bayt) | Şifreli (+16 bayt GCM etiketi) | Veritabanında (base64) | Ek yük | Şifreleme | Çözme |
 |---:|---:|---:|---:|---:|---:|
-| 1.076 | 1.092 | 1.472 | %36,8 | 0,19 ms | 0,14 ms |
-| 10.292 | 10.308 | 13.760 | %33,7 | 0,45 ms | 0,22 ms |
-| 102.452 | 102.468 | 136.640 | %33,4 | 5,96 ms | 1,17 ms |
+| 1.076 | 1.092 | 1.472 | %36,8 | 0,11 ms | 0,07 ms |
+| 10.292 | 10.308 | 13.760 | %33,7 | 0,34 ms | 0,12 ms |
+| 102.452 | 102.468 | 136.640 | %33,4 | 3,64 ms | 0,71 ms |
 
 **Yorum:**
-- Kasa açma yaklaşık 0,1 saniye sürer. Kullanıcı bunu fark etmez, ama tek bir parola denemesini de bu kadar pahalı hale getirir. Bir saldırganın 1 milyon parola denemesi tek çekirdekte yaklaşık 31 saat sürer.
-- Not başına şifreleme 1 ms'nin altındadır, uygulamanın hızına etkisi yoktur.
+- Kasa açma yaklaşık 0,2 saniye sürer. Kullanıcı bunu fark etmez, ama tek bir parola denemesini de bu kadar pahalı hale getirir. Bir saldırganın 1 milyon parola denemesi tek çekirdekte yaklaşık 61 saat sürer.
+- Normal boyutlu bir notu şifrelemek 1 ms'nin altında sürer, 100 KB'lık çok büyük bir notta bile 4 ms'yi geçmez. Şifrelemenin uygulamanın hızına etkisi yoktur.
 - Depolama ek yükünün neredeyse tamamı base64 kodlamasından gelir (%33). AES-GCM yalnızca 16 baytlık etiket ekler. Veriyi `bytea` sütununda saklamak bu ek yükü kaldırır (bkz. 8. bölüm).
 
 ---
