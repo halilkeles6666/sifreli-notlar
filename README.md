@@ -294,14 +294,14 @@ Ortam: Windows, Node.js v22.14.0, Intel Core i7-11800H. Tarayıcıda süreler ay
 ## 7. Maliyet
 
 ### 7.1 Gerçekleşen harcama
-Proje Supabase **Free** planında çalışır. **Toplam harcama: 0 ₺ / 0 $.** Ek A'daki *Billing / Usage* ekran görüntüsü harcama özetini gösterir.
+Proje Supabase **Free** planında çalışır. **Toplam harcama: 0 ₺ / 0 $.** Ek A.8'deki *Usage* ekran görüntüsü harcama özetini gösterir: fatura döneminde (23 Aralık 2026 – 23 Ocak 2027) ücretsiz plan kotası aşılmamıştır.
 
 | Kalem | Free plan kotası | Bu projede kullanım | Ücret |
 |---|---|---|---:|
-| Veritabanı boyutu | 500 MB | _[Usage ekranından: … MB]_ | 0 $ |
-| Aylık aktif kullanıcı | 50.000 MAU | _[… MAU]_ | 0 $ |
-| Egress (veri çıkışı) | 5 GB | _[… MB]_ | 0 $ |
-| API istekleri | Sınırsız | _[… istek]_ | 0 $ |
+| Veritabanı boyutu | 500 MB | 0,027 GB ≈ 27 MB (%5) | 0 $ |
+| Aylık aktif kullanıcı | 50.000 MAU | 0 MAU (fatura dönemi 23 Aralık'ta başladı) | 0 $ |
+| Egress (veri çıkışı) | 5 GB | ≈ 0 GB (%1'in altında) | 0 $ |
+| API istekleri | Sınırsız | Son 60 dakikada 127 istek (proje özeti) | 0 $ |
 | GitHub deposu + Actions | Ücretsiz (genel depo) | — | 0 $ |
 | **Toplam** | | | **0 $** |
 
@@ -369,7 +369,7 @@ Yapay zekâ çıktıları tarafımızdan okunmuş, çalıştırılmış ve testl
 **A.7 Tarayıcı Network sekmesi:** giden istek gövdesi
 ![Network](docs/screenshots/07-network.png)
 
-**A.8 Organization → Billing / Usage:** harcama özeti (0 $)
+**A.8 Organization → Usage:** harcama özeti (0 $, kota aşılmadı)
 ![Harcama özeti](docs/screenshots/08-harcama-ozeti.png)
 
 **A.9 GitHub Actions:** başarılı CI çalışması
