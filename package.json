@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rls": "node --env-file=.env scripts/rls-test.mjs",
-    "admin:dump": "node --env-file=.env scripts/admin-dump.mjs"
+    "admin:dump": "node --env-file=.env scripts/admin-dump.mjs",
+    "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
