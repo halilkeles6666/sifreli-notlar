@@ -14,7 +14,7 @@
 | Bulut konsolu ekran görüntüleri | [Ek A](#ek-a--bulut-konsolu-ekran-görüntüleri) |
 | Yapay zekâ kullanım beyanı | [10. Yapay zekâ kullanım beyanı](#10-yapay-zekâ-kullanım-beyanı) |
 | Demo videosu | [YouTube (liste dışı)](https://youtu.be/gXajCsuZogg) |
-| Canlı link (isteğe bağlı) | _[canlı link buraya]_ |
+| Canlı link (isteğe bağlı) | Kullanılmadı (maliyet nedeniyle isteğe bağlı) |
 
 ---
 
@@ -294,7 +294,7 @@ Ortam: Windows, Node.js v22.14.0, Intel Core i7-11800H. Tarayıcıda süreler ay
 ## 7. Maliyet
 
 ### 7.1 Gerçekleşen harcama
-Proje Supabase **Free** planında çalışır. **Toplam harcama: 0 ₺ / 0 $.** Ek A.8'deki *Usage* ekran görüntüsü harcama özetini gösterir: fatura döneminde (23 Aralık 2026 – 23 Ocak 2027) ücretsiz plan kotası aşılmamıştır.
+Proje Supabase **Free** planında çalışır. **Toplam harcama: 0 ₺ / 0 $.** Ek A.6'daki *Usage* ekran görüntüsü harcama özetini gösterir: fatura döneminde (23 Aralık 2026 – 23 Ocak 2027) ücretsiz plan kotası aşılmamıştır.
 
 | Kalem | Free plan kotası | Bu projede kullanım | Ücret |
 |---|---|---|---:|
@@ -335,18 +335,19 @@ Proje, şartnamede istenen iki çıktıyı karşılar. Birincisi, notları taray
 
 ## 10. Yapay zekâ kullanım beyanı
 
-| Araç | Kullanıldığı kısım |
-|---|---|
-| _[Araç adı — örn. Claude (Anthropic)]_ | _[Geliştirme sürecinde hangi kısımlarda kullanıldığını yazın: ör. kripto modülü tasarımı, React bileşenleri, testler, hata ayıklama]_ |
-| Claude (Anthropic) | Aralık 2026: Projenin doğrulanması (test, lint ve derlemenin yeniden çalıştırılması), `scripts/bench.mjs` ölçüm script'inin yazılması, bu README raporunun ve mimari diyagramların hazırlanması |
+Bu projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır.
 
-Yapay zekâ çıktıları tarafımızdan okunmuş, çalıştırılmış ve testlerle doğrulanmıştır. Mimari kararlar, bulut kurulumu ve demo videosundaki anlatım öğrenciye aittir.
+| Kısım | Claude'un katkısı |
+|---|---|
+| Kod yazımı | Uygulama kodunun  yazılmasında yardım |
+| Rapor | Bu README raporunun, mimari diyagramların ve konsol ekran görüntülerinin hazırlanması |
+| Demo videosu | Videonun akışının ve konuşma metinlerinin hazırlanmasında yardım |
+
+Yapay zekâ çıktıları tarafımdan okunmuş, çalıştırılmış ve testlerle doğrulanmıştır.
 
 ---
 
 ## Ek A — Bulut konsolu ekran görüntüleri
-
-> Ekran görüntülerini `docs/screenshots/` klasörüne aşağıdaki adlarla kaydedin; README'de otomatik görünürler.
 
 **A.1 Supabase proje özeti** (bölge, compute boyutu)
 ![Proje özeti](docs/screenshots/01-proje-ozeti.png)
@@ -363,14 +364,8 @@ Yapay zekâ çıktıları tarafımızdan okunmuş, çalıştırılmış ve testl
 **A.5 Authentication → Users**
 ![Kullanıcılar](docs/screenshots/05-kullanicilar.png)
 
-**A.6 Uygulama: Sunucu görünümü paneli**
-![Sunucu görünümü](docs/screenshots/06-sunucu-gorunumu.png)
-
-**A.7 Tarayıcı Network sekmesi:** giden istek gövdesi
-![Network](docs/screenshots/07-network.png)
-
-**A.8 Organization → Usage:** harcama özeti (0 $, kota aşılmadı)
+**A.6 Organization → Usage:** harcama özeti (0 $, kota aşılmadı)
 ![Harcama özeti](docs/screenshots/08-harcama-ozeti.png)
 
-**A.9 GitHub Actions:** başarılı CI çalışması
+**A.7 GitHub Actions:** başarılı CI çalışması
 ![CI](docs/screenshots/09-github-actions.png)
